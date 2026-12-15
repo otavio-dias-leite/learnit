@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#090909">
-<title>Lern It — Cálculo III</title>
+<title>Lern It — Cálculo III | Revisão guiada para prova</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Orbitron:wght@500;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -45,10 +45,32 @@ body{font-size:15px}
  .tip,.feedback,.worked{font-size:13px}
 }
 
+
+/* DIDÁTICA REFORÇADA: figuras, pré-requisitos e revisão para prova */
+.lesson-intro,.prereq,.exam-focus,.source-note{padding:18px 20px;margin:16px 0;border:1px solid #343434;background:#141414}
+.lesson-intro{border-left:3px solid var(--red)}
+.lesson-intro p,.prereq p,.exam-focus p,.source-note p{margin:8px 0 0;line-height:1.9}
+.lesson-kicker{font:700 11px var(--display);letter-spacing:1.2px;color:var(--red)}
+.figure{margin:20px 0;padding:16px;background:#0d0d0d;border:1px solid #353535}
+.figure-label{font:700 11px var(--display);letter-spacing:1px;color:#eee;margin-bottom:12px}
+.figure svg{display:block;width:100%;height:auto;max-height:260px;background:#101010}
+.figure-caption{font-size:12px!important;color:#aaa!important;margin:10px 0 0!important;line-height:1.7!important}
+.prereq{border-left:3px solid #65d69b;background:#101914}
+.prereq .lesson-kicker{color:#65d69b}
+.prereq-example{margin-top:12px;padding:13px;background:#0b100d;border:1px solid #294a38;color:#d8f2e3;line-height:1.9}
+.exam-focus{border-left:3px solid #e3b65c;background:#19160f}
+.exam-focus strong{color:#e3b65c;font:700 11px var(--display);letter-spacing:1px}
+.source-note{font-size:12px;color:#aaa}
+.source-note strong{font:700 11px var(--display);color:#ddd;letter-spacing:1px}
+.source-note a{color:#ff6576;text-decoration:underline;text-underline-offset:3px}
+.stagebody h3{margin-top:27px}
+.stagebody{max-width:100%}
+@media(max-width:600px){.figure{padding:10px}.figure svg{min-height:130px}.lesson-intro,.prereq,.exam-focus,.source-note{padding:14px}.figure-caption{font-size:11px!important}}
+
 </style></head>
 <body><div class="shell">
 <header class="topbar"><a class="brand" href="#"><svg viewBox="0 0 32 38" fill="none"><path d="M7 16V11a9 9 0 0 1 18 0v5" stroke="currentColor" stroke-width="3"/><rect x="3" y="15" width="26" height="21" rx="3" fill="currentColor"/><circle cx="16" cy="24" r="2" fill="#090909"/><path d="M16 26v4" stroke="#090909" stroke-width="2"/></svg><b>LERN <em>IT</em></b></a><div class="topmeta">CÁLCULO III <span>///</span> TRILHA GUIADA</div></header>
-<main><section class="hero"><div class="eyebrow">MATEMÁTICA // ENGENHARIA</div><h1>Aprenda. Resolva.<br><span>Desbloqueie o próximo nível.</span></h1><p>Uma trilha do fundamento ao avançado. Leia a teoria, acompanhe uma resolução e responda sozinho. A etapa seguinte só é liberada depois do acerto. Se errar, revise e tente novamente.</p></section>
+<main><section class="hero"><div class="eyebrow">MATEMÁTICA // ENGENHARIA</div><h1>Aprenda. Resolva.<br><span>Desbloqueie o próximo nível.</span></h1><p>Revisão de Cálculo III do fundamento ao avançado: conceito explicado em linguagem direta, pré-requisitos recuperados, figuras conceituais, resolução passo a passo e treino ativo. Avance somente depois de acertar.</p></section>
 <div class="progressbox"><div class="progressmeta"><span>PROGRESSO DA TRILHA</span><span id="progressText">0 de 20 etapas concluídas</span></div><div class="progressline"><span id="bar"></span></div></div><div class="layout"><section class="panel mainpanel" id="content"><div class="stagehead"><h2 id="stageTitle">ETAPA 01</h2><span class="pill" id="stageTag">FUNDAMENTOS</span></div><div id="stageContent"></div></section></div>
 <section class="panel endcard hidden" id="finish"><div class="eyebrow">TRILHA CONCLUÍDA</div><h3>VOCÊ CHEGOU AO FINAL.</h3><p class="muted">Você concluiu todas as etapas desta trilha de Cálculo III. Use as listas e a prova enviada para continuar praticando.</p></section>
 <div class="foot">LERN IT // CÁLCULO III // APRENDA RESOLVENDO</div></main></div>
@@ -91,7 +113,53 @@ let current=0,answered=false;
 const $=id=>document.getElementById(id);
 function save(){localStorage.setItem(KEY,JSON.stringify(done))}
 function buildNav(){let p=Math.round(done.length/stages.length*100);$("bar").style.width=p+"%";$("progressText").textContent=done.length+" de "+stages.length+" etapas concluídas";$("finish").classList.toggle("hidden",done.length!==stages.length)}
-function openStage(i){if(i>0&&!done.includes(i-1)){return}current=i;answered=false;let s=stages[i];$("stageTitle").textContent="ETAPA "+String(i+1).padStart(2,"0")+" / "+stages.length+" — "+s.title.toUpperCase();$("stageTag").textContent=s.unitTitle.split(" · ")[0];$("stageContent").innerHTML='<div class="stagebody"><h3>01 / TEORIA</h3><p>'+s.theory+'</p><div class="formula">'+s.formula+'</div><h3>02 / COMO RESOLVER</h3><div class="worked"><div class="label">RESOLUÇÃO GUIADA</div><p>'+s.worked+'</p></div><div class="tip">'+s.tip+'</div></div><div class="exercise"><h3>03 / SUA VEZ — MARQUE A ALTERNATIVA CORRETA</h3><p class="qtext">'+s.q+'</p><div class="choices" id="choices">'+s.a.map((a,j)=>'<button class="choice" data-j="'+j+'">'+String.fromCharCode(65+j)+') '+a+'</button>').join("")+'</div><div class="feedback" id="feedback"></div><div class="actions"><button class="primary hidden" id="continue">ETAPA CONCLUÍDA — AVANÇAR →</button><span class="muted" id="retryHint">Você precisa acertar para desbloquear a próxima etapa.</span></div></div>';document.querySelectorAll(".choice").forEach(b=>b.onclick=()=>check(+b.dataset.j));$("content").scrollIntoView({behavior:"smooth",block:"start"});buildNav()}
+function visualFor(s){
+ const t=s.title.toLowerCase();
+ const svg=(label,body)=>'<div class="figure"><div class="figure-label">FIGURA CONCEITUAL // '+label+'</div><svg viewBox="0 0 620 220" role="img" aria-label="'+label+'" xmlns="http://www.w3.org/2000/svg">'+body+'</svg><p class="figure-caption">'+label+'. Use o desenho para relacionar a expressão matemática ao objeto geométrico ou físico.</p></div>';
+ const axes='<path d="M45 178H580 M70 195V20" stroke="#777" stroke-width="1.5"/><path d="M575 174l8 4-8 4 M66 25l4-8 4 8" fill="none" stroke="#777"/>';
+ if(t.includes("curva")||t.includes("parametriza")||t.includes("domínio")){
+  return svg("Parâmetro t percorrendo uma trajetória",axes+'<path d="M95 165 Q180 175 250 115 T510 40" fill="none" stroke="#df263d" stroke-width="4"/><path d="M250 115L310 86" stroke="#65d69b" stroke-width="3"/><circle cx="250" cy="115" r="6" fill="#fff"/><text x="263" y="132" fill="#fff" font-size="13">r(t)</text><text x="318" y="82" fill="#65d69b" font-size="13">direção</text><text x="490" y="205" fill="#aaa" font-size="12">x</text><text x="48" y="24" fill="#aaa" font-size="12">y</text>');
+ }
+ if(t.includes("derivada")||t.includes("tangente")||t.includes("velocidade")||t.includes("aceleração")){
+  return svg("Derivada: inclinação local da curva",axes+'<path d="M100 170 Q260 160 330 95 T540 25" fill="none" stroke="#df263d" stroke-width="4"/><path d="M175 188L465 42" stroke="#65d69b" stroke-width="2.5"/><circle cx="330" cy="95" r="6" fill="#fff"/><text x="350" y="112" fill="#fff" font-size="13">Ponto de tangência</text><text x="410" y="56" fill="#65d69b" font-size="13">reta tangente</text>');
+ }
+ if(t.includes("campo")||t.includes("gradiente")||t.includes("divergente")||t.includes("rotacional")||t.includes("laplaciano")){
+  let arrows="";for(let x=125;x<=505;x+=76)for(let y=55;y<=160;y+=52)arrows+='<path d="M'+x+' '+y+'l22 -12 m-8 0l8 0 0 8" stroke="#df263d" stroke-width="2" fill="none"/>';
+  return svg("Campo vetorial: um vetor associado a cada ponto",axes+arrows+'<text x="390" y="205" fill="#aaa" font-size="12">posição (x,y)</text>');
+ }
+ if(t.includes("integral")||t.includes("comprimento")||t.includes("trabalho")||t.includes("green")){
+  return svg("Integração: soma de pequenas contribuições",axes+'<path d="M95 165 Q220 155 300 100 T530 35" fill="none" stroke="#df263d" stroke-width="4"/>'+[0,1,2,3,4,5,6].map((n)=>'<path d="M'+(110+n*61)+' '+(170-n*17)+'v'+(n*17-12)+'" stroke="#65d69b" stroke-width="1.5" stroke-dasharray="3 3"/>').join("")+'<text x="350" y="185" fill="#65d69b" font-size="13">contribuições acumuladas</text>');
+ }
+ if(t.includes("superfície")||t.includes("plano")||t.includes("esfera")||t.includes("cilindro")){
+  return svg("Superfície parametrizada por dois parâmetros",'<path d="M70 170L560 170M100 195V25" stroke="#777"/>'+Array.from({length:8},(_,i)=>'<path d="M'+(120+i*48)+' 55 Q'+(230+i*30)+' 15 '+(480+i*10)+' 85" fill="none" stroke="#df263d" stroke-width="2"/>').join("")+Array.from({length:5},(_,i)=>'<path d="M'+(120+i*95)+' 55 Q'+(180+i*60)+' 145 '+(480+i*10)+' 85" fill="none" stroke="#65d69b" stroke-width="1.5"/>').join("")+'<text x="495" y="205" fill="#aaa" font-size="12">u, v</text>');
+ }
+ return svg("Representação do conceito",axes+'<path d="M100 150L220 95L340 120L490 45" stroke="#df263d" stroke-width="4" fill="none"/><circle cx="220" cy="95" r="6" fill="#fff"/><circle cx="340" cy="120" r="6" fill="#65d69b"/>');
+}
+function prerequisiteFor(s){
+ const t=s.title.toLowerCase();
+ if(t.includes("derivada")||t.includes("tangente")||t.includes("velocidade")||t.includes("aceleração")){
+  return ["PRÉ-REQUISITO: LIMITE E TAXA DE VARIAÇÃO","Antes de derivar, entenda a inclinação média entre dois pontos: Δy/Δx. A derivada surge quando aproximamos esses pontos até que a secante vire tangente. Em movimento, a mesma ideia transforma deslocamento por intervalo em velocidade instantânea.","Exemplo-base: para f(x)=x², a inclinação média entre x e x+h é ((x+h)²−x²)/h = 2x+h. Quando h tende a zero, sobra 2x. É por isso que f′(x)=2x."];
+ }
+ if(t.includes("integral")||t.includes("comprimento")||t.includes("green")){
+  return ["PRÉ-REQUISITO: INTEGRAL COMO ACUMULAÇÃO","Uma integral definida soma contribuições muito pequenas. Em uma reta, soma áreas de tiras; numa curva, soma contribuições ao longo do percurso. O diferencial (dt ou ds) informa qual pequena medida está sendo acumulada.","Exemplo-base: ∫₀² 3 dt = 3×2 = 6. É a soma de uma taxa constante 3 durante um intervalo de comprimento 2."];
+ }
+ if(t.includes("gradiente")||t.includes("divergente")||t.includes("rotacional")||t.includes("laplaciano")){
+  return ["PRÉ-REQUISITO: DERIVADAS PARCIAIS E VETORES","Derivada parcial mede como uma função muda quando apenas uma coordenada varia; as outras ficam constantes. Um vetor tem componentes e módulo. Esses dois conhecimentos permitem construir gradiente, divergente e rotacional.","Exemplo-base: se f(x,y)=x²+3y, então fₓ=2x (y fica constante) e fᵧ=3 (x fica constante). Logo ∇f=(2x,3)."];
+ }
+ if(t.includes("campo")||t.includes("reta")||t.includes("plano")||t.includes("superfície")||t.includes("curva")||t.includes("parametriza")){
+  return ["PRÉ-REQUISITO: COORDENADAS E VETORES","Ponto indica posição; vetor indica deslocamento/direção. Uma parametrização usa uma ou mais variáveis para gerar pontos. Em curvas há um parâmetro; em superfícies, normalmente dois.","Exemplo-base: r(t)=(t,2t). Para t=1, o ponto é (1,2); para t=2, é (2,4). Variar t desenha a reta."];
+ }
+ return ["PRÉ-REQUISITO: ÁLGEBRA E NOTAÇÃO","Antes de aplicar a fórmula, identifique cada variável, operação e unidade. Reescreva a expressão por componentes e só então substitua os valores."];
+}
+function examFocus(s){
+ const t=s.title.toLowerCase();
+ if(t.includes("integral")) return "Na prova: identifique o tipo de integral, parametrização, diferencial e orientação. Confira os limites antes de integrar.";
+ if(t.includes("derivada")||t.includes("velocidade")||t.includes("aceleração")) return "Na prova: derive cada componente, avalie no parâmetro pedido e diferencie vetor velocidade de rapidez (módulo).";
+ if(t.includes("gradiente")||t.includes("divergente")||t.includes("rotacional")||t.includes("laplaciano")) return "Na prova: marque qual variável deriva em cada termo. Em derivadas parciais, as demais variáveis são constantes.";
+ if(t.includes("superfície")||t.includes("plano")) return "Na prova: conte os parâmetros, identifique os vetores diretores e confira se a parametrização gera a superfície pedida.";
+ return "Na prova: escreva a fórmula geral, substitua com cuidado, preserve o domínio e justifique cada etapa.";
+}
+function openStage(i){if(i>0&&!done.includes(i-1)){return}current=i;answered=false;let s=stages[i],pre=prerequisiteFor(s);$("stageTitle").textContent="ETAPA "+String(i+1).padStart(2,"0")+" / "+stages.length+" — "+s.title.toUpperCase();$("stageTag").textContent=s.unitTitle.split(" · ")[0];$("stageContent").innerHTML='<div class="lesson-intro"><span class="lesson-kicker">OBJETIVO DE APRENDIZAGEM</span><p>Ao terminar esta etapa, você deve conseguir explicar o conceito, reconhecer quando usá-lo e resolver uma questão sem consultar a resolução.</p></div><div class="stagebody"><h3>01 / IDEIA CENTRAL</h3><p>'+s.theory+'</p>'+visualFor(s)+'<section class="prereq"><div class="lesson-kicker">'+pre[0]+'</div><p>'+pre[1]+'</p><div class="prereq-example">'+pre[2]+'</div></section><h3>02 / FÓRMULA E SIGNIFICADO</h3><div class="formula">'+s.formula+'</div><h3>03 / RESOLUÇÃO PASSO A PASSO</h3><div class="worked"><div class="label">EXEMPLO RESOLVIDO</div><p>'+s.worked+'</p></div><div class="tip"><strong>ESTRATÉGIA:</strong> '+s.tip+'</div><div class="exam-focus"><strong>FOCO NA PROVA</strong><p>'+examFocus(s)+'</p></div><section class="source-note"><strong>BASE CIENTÍFICA E CONSULTA</strong><p>Conteúdo alinhado à matemática padrão de Cálculo Multivariável. Consulte <a href="https://openstax.org/details/books/calculus-volume-3" target="_blank" rel="noopener">OpenStax — Calculus Volume 3</a>, <a href="https://ocw.mit.edu/courses/18-02sc-multivariable-calculus-fall-2010/" target="_blank" rel="noopener">MIT OpenCourseWare — Multivariable Calculus</a> e <a href="https://tutorial.math.lamar.edu/" target="_blank" rel="noopener">Paul’s Online Math Notes</a>.</p></section></div><div class="exercise"><h3>04 / TREINO ATIVO — RESOLVA SEM OLHAR A RESPOSTA</h3><p class="qtext">'+s.q+'</p><div class="choices" id="choices">'+s.a.map((a,j)=>'<button class="choice" data-j="'+j+'">'+String.fromCharCode(65+j)+') '+a+'</button>').join("")+'</div><div class="feedback" id="feedback"></div><div class="actions"><button class="primary hidden" id="continue">CONCLUIR ETAPA E AVANÇAR →</button><span class="muted" id="retryHint">A próxima etapa só será liberada após o acerto.</span></div></div>';document.querySelectorAll(".choice").forEach(b=>b.onclick=()=>check(+b.dataset.j));$("content").scrollIntoView({behavior:"smooth",block:"start"});buildNav()}
 function check(n){if(answered)return;let s=stages[current],ok=n===s.c;answered=ok;document.querySelectorAll(".choice").forEach((b,j)=>{b.disabled=true;if(j===s.c)b.classList.add("correct");else if(j===n)b.classList.add("wrong")});$("feedback").innerHTML=(ok?"<strong>RESPOSTA CORRETA.</strong> ":"<strong>AINDA NÃO.</strong> ")+s.why;$("feedback").className="feedback show "+(ok?"good":"bad");if(ok){if(!done.includes(current))done.push(current);save();$("continue").classList.remove("hidden");$("retryHint").textContent="Etapa concluída. A próxima etapa está liberada."}else{$("retryHint").textContent="Leia a resolução novamente e tente outra vez.";$("actions");let retry=document.createElement("button");retry.className="secondary";retry.textContent="TENTAR NOVAMENTE";retry.onclick=()=>openStage(current);$("continue").parentNode.appendChild(retry)}buildNav()}
 document.addEventListener("click",e=>{if(e.target&&e.target.id==="continue"){if(current<stages.length-1)openStage(current+1);else{$("finish").scrollIntoView({behavior:"smooth"});$("stageContent").innerHTML='<div class="tip">Todas as etapas foram concluídas. Você pode revisitar qualquer etapa já desbloqueada pelo menu da trilha.</div>'}}});
 buildNav();let first=0;while(first<stages.length-1&&done.includes(first))first++;if(done.includes(stages.length-1))first=stages.length-1;openStage(first);
